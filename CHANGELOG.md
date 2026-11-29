@@ -1,5 +1,8 @@
 # Changelog – FLUMM
 
+## v0.28.1 · Build 59
+- Belohnung fürs Springen ohne Hilfe: Zielhilfe „normal“ +5 % Münzen, „aus“ +10 % Münzen (zählt die stärkste Hilfe, die im Lauf benutzt wurde)
+
 ## v0.28.0 · Build 58
 - Abenteuer: Die Sterne-Ziele stehen jetzt im Level oben – Ziel erreichen, ohne Sturz, PERFEKT-Landungen mit Zähler (z. B. 3/7)
 - Die Level-Karte auf der Weltkarte zeigt vor dem Start, wofür es die 3 Sterne gibt
