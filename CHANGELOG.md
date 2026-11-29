@@ -1,5 +1,11 @@
 # Changelog – FLUMM
 
+## v0.30.0 · Build 62
+- Tageslauf neu: 40 Sekunden (Start mit dem ersten Sprung), so weit wie möglich – Punkte für Inseln (10), PERFEKT-Landungen (5) und Münzen (3)
+- Tageslauf: Die Welt bleibt den ganzen Lauf gleich (jeden Tag eine andere), ein Sturz kostet 3 Sekunden statt das Leben
+- Neu in den Einstellungen: Grafik Niedrig / Mittel / Hoch – Standard ist Niedrig, damit das Spiel auch auf älteren Handys flüssig läuft
+- Spürbar flüssiger auf schwächeren Geräten (weniger Pixel, weniger Partikel, ruhigere Menü-Animationen)
+
 ## v0.29.1 · Build 61
 - Erfolge haben jetzt einen eigenen Knopf im Hauptmenü (🏆 neben Zuhause, Gestalten und Kostüme)
 
