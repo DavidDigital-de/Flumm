@@ -1,5 +1,10 @@
 # Changelog – FLUMM
 
+## v0.28.0 · Build 58
+- Abenteuer: Die Sterne-Ziele stehen jetzt im Level oben – Ziel erreichen, ohne Sturz, PERFEKT-Landungen mit Zähler (z. B. 3/7)
+- Die Level-Karte auf der Weltkarte zeigt vor dem Start, wofür es die 3 Sterne gibt
+- Kleine Übersetzungslücken im Englischen geschlossen
+
 ## v0.27.2 · Build 57
 - Fehler behoben: Bei bestimmten Spielständen startete das Spiel nicht richtig (leeres Hauptmenü) – Ursache war ein Namenskonflikt in der neuen Übersetzung
 
