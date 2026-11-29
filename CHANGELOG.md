@@ -1,5 +1,8 @@
 # Changelog – FLUMM
 
+## v0.29.1 · Build 61
+- Erfolge haben jetzt einen eigenen Knopf im Hauptmenü (🏆 neben Zuhause, Gestalten und Kostüme)
+
 ## v0.29.0 · Build 60
 - Neu: 💎 Kristallsplitter – in jedem Abenteuer-Level schwebt ein Splitter etwas höher als der normale Sprung
 - Neue Welten öffnen sich mit dem Finale und 7 von 10 Splittern der Welt davor (bereits offene Welten bleiben offen)
