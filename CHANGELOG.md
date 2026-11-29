@@ -1,5 +1,11 @@
 # Changelog – FLUMM
 
+## v0.29.0 · Build 60
+- Neu: 💎 Kristallsplitter – in jedem Abenteuer-Level schwebt ein Splitter etwas höher als der normale Sprung
+- Neue Welten öffnen sich mit dem Finale und 7 von 10 Splittern der Welt davor (bereits offene Welten bleiben offen)
+- Alle 10 Splitter einer Welt: +50 🪙 · neuer Erfolg „Splittersammler“
+- Splitter-Anzeige im Level, auf der Level-Karte, im Ergebnis und am Nebel der Weltkarte
+
 ## v0.28.1 · Build 59
 - Belohnung fürs Springen ohne Hilfe: Zielhilfe „normal“ +5 % Münzen, „aus“ +10 % Münzen (zählt die stärkste Hilfe, die im Lauf benutzt wurde)
 
