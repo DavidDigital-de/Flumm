@@ -1,5 +1,11 @@
 # Changelog – FLUMM
 
+## v0.30.1 · Build 63
+- Endlos: Die Welt wechselt jetzt alle 10 Inseln (vorher 12)
+- Zielhilfe besser zu sehen: größere Punkte mit dunklem Rand – auch auf hellem Schnee- und Wolkenhimmel
+- Zielhilfe „normal“ zeigt im Endlos- und Tageslauf jetzt wirklich nur den Anfang der Flugbahn (vorher die ganze) – mit einem Pfeil am Ende in der Farbe des Kraftrings
+- Zielhilfe „voll“: großer Landepunkt mit Markierung – golden mit „PERFEKT“, wenn du die Mitte triffst
+
 ## v0.30.0 · Build 62
 - Tageslauf neu: 40 Sekunden (Start mit dem ersten Sprung), so weit wie möglich – Punkte für Inseln (10), PERFEKT-Landungen (5) und Münzen (3)
 - Tageslauf: Die Welt bleibt den ganzen Lauf gleich (jeden Tag eine andere), ein Sturz kostet 3 Sekunden statt das Leben
