@@ -62,6 +62,22 @@ public class PlayGamesPlugin extends Plugin {
     }
 
     @PluginMethod
+    public void unlockAchievement(PluginCall call) {
+        String id = call.getString("achievementId");
+        if (!ready || id == null) { call.reject("missing"); return; }
+        PlayGames.getAchievementsClient(getActivity()).unlock(id);
+        call.resolve();
+    }
+
+    @PluginMethod
+    public void showAchievements(PluginCall call) {
+        if (!ready) { call.reject("not initialized"); return; }
+        PlayGames.getAchievementsClient(getActivity()).getAchievementsIntent()
+            .addOnSuccessListener(this::open).addOnFailureListener(e -> call.reject(e.getMessage()))
+            .addOnSuccessListener(i -> call.resolve());
+    }
+
+    @PluginMethod
     public void showAllLeaderboards(PluginCall call) {
         if (!ready) { call.reject("not initialized"); return; }
         PlayGames.getLeaderboardsClient(getActivity()).getAllLeaderboardsIntent()

@@ -6,4 +6,6 @@
     <string name="custom_url_scheme">de.daviddigital.flumm</string>
     <!-- AdMob App-ID „Flumm“ (Android) -->
     <string name="admob_app_id">ca-app-pub-8873350241195536~6331311803</string>
+    <!-- Google Play Spiele: Projekt-ID „Flumm“ -->
+    <string name="game_services_project_id" translatable="false">557083476660</string>
 </resources>

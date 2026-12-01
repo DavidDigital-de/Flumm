@@ -1,5 +1,11 @@
 # Changelog – FLUMM
 
+## v0.31.0 · Build 64
+- Google Play Spiele: weltweite Bestenlisten für Tageslauf, Endlos und Duell-Siegesserie (Projekt-ID 557083476660)
+- Duelle zählen die Siegesserie – eine Niederlage setzt sie zurück; Duelle gegen den eigenen Code zählen nicht
+- Vorbereitet: Erfolge werden mit Google Play Spiele abgeglichen (IDs folgen)
+- Behoben: In der Bestenliste stand beim Tageslauf „Inseln“ statt Punkte
+
 ## v0.30.1 · Build 63
 - Endlos: Die Welt wechselt jetzt alle 10 Inseln (vorher 12)
 - Zielhilfe besser zu sehen: größere Punkte mit dunklem Rand – auch auf hellem Schnee- und Wolkenhimmel
