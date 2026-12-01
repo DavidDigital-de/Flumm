@@ -1,5 +1,10 @@
 # Changelog – FLUMM
 
+## v0.31.1 · Build 65
+- Google Play Spiele: alle 66 Erfolge (Bronze/Silber/Gold) werden abgeglichen; schon erreichte werden bei der Anmeldung nachgetragen; Knopf „Google Play Erfolge“ im Erfolge-Menü
+- Beeren ausgeglichen: Level ca. 5 statt 11 Beeren, Endlos/Tageslauf halb so viele (Strecken unverändert); Hunger −3/Std. statt −2, eine Beere +20 statt +25 satt
+- Neu in „Gestalten“: 10 Beeren gegen 15 Münzen tauschen
+
 ## v0.31.0 · Build 64
 - Google Play Spiele: weltweite Bestenlisten für Tageslauf, Endlos und Duell-Siegesserie (Projekt-ID 557083476660)
 - Duelle zählen die Siegesserie – eine Niederlage setzt sie zurück; Duelle gegen den eigenen Code zählen nicht
