@@ -1,5 +1,8 @@
 # Changelog – FLUMM
 
+## v0.33.1 · Build 72
+- Play Spiele: Ergebnisse per submitScoreImmediate (mit Tag) und Bestätigung; bei 26502 CLIENT_RECONNECT_REQUIRED einmal signIn() und erneut senden
+
 ## v0.33.0 · Build 71
 - Einstellungen neu aufgebaut: Gruppen (Spiel, Google Play Spiele, Hilfe, Datenschutz & Rechtliches, Spielstand), scrollbarer Inhalt mit festem Titel und „Fertig“-Knopf (vorher abgeschnitten, nicht scrollbar)
 - Anmeldestatus bei Google Play Spiele direkt sichtbar; Link „Daten löschen“

@@ -73,9 +73,21 @@ public class PlayGamesPlugin extends Plugin {
         String id = call.getString("leaderboardId");
         Double score = call.getDouble("score");
         if (!ready || id == null || score == null) { call.reject("missing"); return; }
-        PlayGames.getLeaderboardsClient(getActivity()).submitScoreImmediate(id, score.longValue())
-            .addOnSuccessListener(d -> { JSObject r = new JSObject(); r.put("ok", true); call.resolve(r); })
-            .addOnFailureListener(e -> call.reject((e instanceof ApiException ? "Code " + ((ApiException) e).getStatusCode() + " – " : "") + e.getClass().getSimpleName() + ": " + e.getMessage()));
+        submitTry(call, id, score.longValue(), call.getString("tag"), true);
+    }
+
+    /** Bei 26502 (CLIENT_RECONNECT_REQUIRED) einmal neu anmelden und erneut senden. */
+    private void submitTry(PluginCall call, String id, long score, String tag, boolean retry) {
+        LeaderboardsClient lc = PlayGames.getLeaderboardsClient(getActivity());
+        (tag != null && !tag.isEmpty() ? lc.submitScoreImmediate(id, score, tag) : lc.submitScoreImmediate(id, score))
+            .addOnSuccessListener(d -> { JSObject r = new JSObject(); r.put("ok", true); r.put("retried", !retry); call.resolve(r); })
+            .addOnFailureListener(e -> {
+                if (retry && e instanceof ApiException && ((ApiException) e).getStatusCode() == 26502) {
+                    PlayGames.getGamesSignInClient(getActivity()).signIn().addOnCompleteListener(t -> submitTry(call, id, score, tag, false));
+                    return;
+                }
+                call.reject((e instanceof ApiException ? "Code " + ((ApiException) e).getStatusCode() + " – " : "") + e.getClass().getSimpleName() + ": " + e.getMessage());
+            });
     }
 
     @PluginMethod
