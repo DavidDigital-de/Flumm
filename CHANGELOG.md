@@ -1,5 +1,10 @@
 # Changelog – FLUMM
 
+## v0.32.3 · Build 69
+- Play Spiele: Anmeldung funktioniert (zusätzlicher OAuth-Client für den früheren App-Signaturschlüssel EC:2D:E6:…)
+- Bestenliste zeigt den Google-Fehler (Code + Text); Diagnose prüft alle drei Bestenlisten; Plugin fängt Fehler beim Auswerten ab
+- Diagnose-Textfeld wächst mit dem Inhalt
+
 ## v0.32.2 · Build 68
 - Diagnose „Google Play Spiele – Prüfen“ in den Einstellungen: APP_ID aus dem Manifest, SHA-1 der installierten App, Anmeldestatus mit Google-Fehlercode, Kopieren-Knopf
 - Plugin meldet bei der Anmeldung Fehlertext und Statuscode; die Bestenliste zeigt ihn an

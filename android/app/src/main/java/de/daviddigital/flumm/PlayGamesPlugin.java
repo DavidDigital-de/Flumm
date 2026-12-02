@@ -135,7 +135,7 @@ public class PlayGamesPlugin extends Plugin {
         LeaderboardsClient lc = PlayGames.getLeaderboardsClient(getActivity());
         (centered ? lc.loadPlayerCenteredScores(id, ts, LeaderboardVariant.COLLECTION_PUBLIC, max, true)
                   : lc.loadTopScores(id, ts, LeaderboardVariant.COLLECTION_PUBLIC, max, true))
-            .addOnSuccessListener(data -> {
+            .addOnSuccessListener(data -> { try {
                 JSArray arr = new JSArray();
                 LeaderboardsClient.LeaderboardScores sc = data.get();
                 if (sc != null) {
@@ -153,8 +153,8 @@ public class PlayGamesPlugin extends Plugin {
                     sc.release();
                 }
                 JSObject r = new JSObject(); r.put("scores", arr); call.resolve(r);
-            })
-            .addOnFailureListener(e -> call.reject(e.getMessage()));
+            } catch (Exception ex) { call.reject("Auswertung: " + ex.getClass().getSimpleName() + ": " + ex.getMessage()); } })
+            .addOnFailureListener(e -> call.reject((e instanceof ApiException ? "Code " + ((ApiException) e).getStatusCode() + " – " : "") + e.getClass().getSimpleName() + ": " + e.getMessage()));
     }
 
     /** Diagnose: Projekt-ID aus dem Manifest, SHA-1 der installierten App, Anmeldestatus mit Fehlercode. */
