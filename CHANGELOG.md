@@ -1,5 +1,9 @@
 # Changelog – FLUMM
 
+## v0.32.2 · Build 68
+- Diagnose „Google Play Spiele – Prüfen“ in den Einstellungen: APP_ID aus dem Manifest, SHA-1 der installierten App, Anmeldestatus mit Google-Fehlercode, Kopieren-Knopf
+- Plugin meldet bei der Anmeldung Fehlertext und Statuscode; die Bestenliste zeigt ihn an
+
 ## v0.32.1 · Build 67
 - Behoben: Hauptmenü zeigte nach Lauf → Bestenliste → Zurück noch die Spielstrecke (Szene wird jetzt immer zurückgesetzt)
 - Behoben: „Weiter“ nach einem Welt-Finale umging die Splitter-Sperre; betroffene Spielstände ohne Fortschritt in der neuen Welt werden zurückgesperrt

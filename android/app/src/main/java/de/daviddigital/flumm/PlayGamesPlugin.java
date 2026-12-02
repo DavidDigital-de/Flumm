@@ -1,6 +1,13 @@
 package de.daviddigital.flumm;
 
 import android.content.Intent;
+import android.content.pm.ApplicationInfo;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.Signature;
+import android.os.Build;
+import java.security.MessageDigest;
+import com.google.android.gms.common.api.ApiException;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
@@ -40,6 +47,11 @@ public class PlayGamesPlugin extends Plugin {
         (silent ? c.isAuthenticated() : c.signIn()).addOnCompleteListener(t -> {
             JSObject r = new JSObject();
             r.put("signedIn", t.isSuccessful() && t.getResult() != null && t.getResult().isAuthenticated());
+            Exception e = t.getException();
+            if (e != null) {
+                r.put("error", e.getClass().getSimpleName() + ": " + e.getMessage());
+                if (e instanceof ApiException) r.put("code", ((ApiException) e).getStatusCode());
+            }
             call.resolve(r);
         });
     }
@@ -143,6 +155,45 @@ public class PlayGamesPlugin extends Plugin {
                 JSObject r = new JSObject(); r.put("scores", arr); call.resolve(r);
             })
             .addOnFailureListener(e -> call.reject(e.getMessage()));
+    }
+
+    /** Diagnose: Projekt-ID aus dem Manifest, SHA-1 der installierten App, Anmeldestatus mit Fehlercode. */
+    @PluginMethod
+    public void diag(PluginCall call) {
+        JSObject r = new JSObject();
+        try {
+            String pkg = getContext().getPackageName();
+            r.put("package", pkg);
+            PackageManager pm = getContext().getPackageManager();
+            ApplicationInfo ai = pm.getApplicationInfo(pkg, PackageManager.GET_META_DATA);
+            Object id = ai.metaData != null ? ai.metaData.get("com.google.android.gms.games.APP_ID") : null;
+            r.put("appId", String.valueOf(id));
+            Signature[] sigs;
+            if (Build.VERSION.SDK_INT >= 28) {
+                PackageInfo pi = pm.getPackageInfo(pkg, PackageManager.GET_SIGNING_CERTIFICATES);
+                sigs = pi.signingInfo.getApkContentsSigners();
+            } else {
+                PackageInfo pi = pm.getPackageInfo(pkg, PackageManager.GET_SIGNATURES);
+                sigs = pi.signatures;
+            }
+            if (sigs != null && sigs.length > 0) {
+                byte[] d = MessageDigest.getInstance("SHA-1").digest(sigs[0].toByteArray());
+                StringBuilder sb = new StringBuilder();
+                for (int i = 0; i < d.length; i++) { if (i > 0) sb.append(':'); sb.append(String.format("%02X", d[i])); }
+                r.put("sha1", sb.toString());
+            }
+        } catch (Exception e) { r.put("infoError", e.getMessage()); }
+        r.put("ready", ready);
+        if (!ready) { call.resolve(r); return; }
+        PlayGames.getGamesSignInClient(getActivity()).isAuthenticated().addOnCompleteListener(t -> {
+            r.put("authenticated", t.isSuccessful() && t.getResult() != null && t.getResult().isAuthenticated());
+            Exception e = t.getException();
+            if (e != null) {
+                r.put("error", e.getClass().getSimpleName() + ": " + e.getMessage());
+                if (e instanceof ApiException) r.put("code", ((ApiException) e).getStatusCode());
+            }
+            call.resolve(r);
+        });
     }
 
     @PluginMethod
