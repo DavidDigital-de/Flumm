@@ -1,5 +1,12 @@
 # Changelog – FLUMM
 
+## v0.32.1 · Build 67
+- Behoben: Hauptmenü zeigte nach Lauf → Bestenliste → Zurück noch die Spielstrecke (Szene wird jetzt immer zurückgesetzt)
+- Behoben: „Weiter“ nach einem Welt-Finale umging die Splitter-Sperre; betroffene Spielstände ohne Fortschritt in der neuen Welt werden zurückgesperrt
+- Neu: Splitter-Stand je Welt auf der Karte (Kopfzeile) und in der Level-Vorschau
+- Google Play Spiele: PlayGamesSdk beim App-Start (automatische Anmeldung), einmalige Anmelde-Abfrage beim ersten Start, Play-Spiele-Name als Spielername (eigener Name möglich)
+- docs/IDEEN.md angelegt (Wind)
+
 ## v0.32.0 · Build 66
 - Neu: Freunde (👥 im Menü) über Firebase (anonyme Anmeldung + Firestore, Region Frankfurt): Freundescode, Freund hinzufügen, Flumm und Rekorde vergleichen, direkt zum Duell herausfordern mit automatischem Ergebnis, täglich eine Beere schenken, Vorschläge aus Google Play Spiele
 - Firebase wird erst genutzt, wenn die Freunde-Seite geöffnet wird; kein Chat, keine Namenssuche
