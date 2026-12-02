@@ -1,6 +1,6 @@
 {
   "name": "flumm",
-  "version": "0.32.4",
+  "version": "0.33.0",
   "private": true,
   "description": "FLUMM – Hüpf-Spiel mit Pflege-Wesen",
   "scripts": {

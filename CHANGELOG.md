@@ -1,5 +1,9 @@
 # Changelog – FLUMM
 
+## v0.33.0 · Build 71
+- Einstellungen neu aufgebaut: Gruppen (Spiel, Google Play Spiele, Hilfe, Datenschutz & Rechtliches, Spielstand), scrollbarer Inhalt mit festem Titel und „Fertig“-Knopf (vorher abgeschnitten, nicht scrollbar)
+- Anmeldestatus bei Google Play Spiele direkt sichtbar; Link „Daten löschen“
+
 ## v0.32.4 · Build 70
 - Bestenliste: zweiter Ladeversuch ohne forceReload, Knopf „Liste bei Google öffnen“ im Fehlerfall
 - Diagnose: sendet Endlos-Rekord per submitScoreImmediate und zeigt Googles Antwort; Listen-Test mit Zwischenspeicher-Versuch
