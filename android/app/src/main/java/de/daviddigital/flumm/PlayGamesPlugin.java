@@ -67,6 +67,17 @@ public class PlayGamesPlugin extends Plugin {
         call.resolve();
     }
 
+    /** Ergebnis senden und auf die Antwort von Google warten (für die Diagnose). */
+    @PluginMethod
+    public void submitScoreNow(PluginCall call) {
+        String id = call.getString("leaderboardId");
+        Double score = call.getDouble("score");
+        if (!ready || id == null || score == null) { call.reject("missing"); return; }
+        PlayGames.getLeaderboardsClient(getActivity()).submitScoreImmediate(id, score.longValue())
+            .addOnSuccessListener(d -> { JSObject r = new JSObject(); r.put("ok", true); call.resolve(r); })
+            .addOnFailureListener(e -> call.reject((e instanceof ApiException ? "Code " + ((ApiException) e).getStatusCode() + " – " : "") + e.getClass().getSimpleName() + ": " + e.getMessage()));
+    }
+
     @PluginMethod
     public void showLeaderboard(PluginCall call) {
         String id = call.getString("leaderboardId");
@@ -130,11 +141,12 @@ public class PlayGamesPlugin extends Plugin {
         String span = call.getString("span", "daily");
         int max = call.getInt("max", 25);
         boolean centered = call.getBoolean("centered", false);
+        boolean force = call.getBoolean("force", true);
         if (!ready || id == null) { call.reject("missing"); return; }
         final int ts = "weekly".equals(span) ? LeaderboardVariant.TIME_SPAN_WEEKLY : "all".equals(span) ? LeaderboardVariant.TIME_SPAN_ALL_TIME : LeaderboardVariant.TIME_SPAN_DAILY;
         LeaderboardsClient lc = PlayGames.getLeaderboardsClient(getActivity());
-        (centered ? lc.loadPlayerCenteredScores(id, ts, LeaderboardVariant.COLLECTION_PUBLIC, max, true)
-                  : lc.loadTopScores(id, ts, LeaderboardVariant.COLLECTION_PUBLIC, max, true))
+        (centered ? lc.loadPlayerCenteredScores(id, ts, LeaderboardVariant.COLLECTION_PUBLIC, max, force)
+                  : lc.loadTopScores(id, ts, LeaderboardVariant.COLLECTION_PUBLIC, max, force))
             .addOnSuccessListener(data -> { try {
                 JSArray arr = new JSArray();
                 LeaderboardsClient.LeaderboardScores sc = data.get();

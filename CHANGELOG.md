@@ -1,5 +1,9 @@
 # Changelog – FLUMM
 
+## v0.32.4 · Build 70
+- Bestenliste: zweiter Ladeversuch ohne forceReload, Knopf „Liste bei Google öffnen“ im Fehlerfall
+- Diagnose: sendet Endlos-Rekord per submitScoreImmediate und zeigt Googles Antwort; Listen-Test mit Zwischenspeicher-Versuch
+
 ## v0.32.3 · Build 69
 - Play Spiele: Anmeldung funktioniert (zusätzlicher OAuth-Client für den früheren App-Signaturschlüssel EC:2D:E6:…)
 - Bestenliste zeigt den Google-Fehler (Code + Text); Diagnose prüft alle drei Bestenlisten; Plugin fängt Fehler beim Auswerten ab
