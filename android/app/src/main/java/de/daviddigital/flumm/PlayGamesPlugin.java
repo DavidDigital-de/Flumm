@@ -15,6 +15,9 @@ import com.google.android.gms.games.leaderboard.LeaderboardVariant;
 import com.google.android.gms.games.leaderboard.LeaderboardScore;
 import com.google.android.gms.games.leaderboard.LeaderboardScoreBuffer;
 import com.getcapacitor.JSArray;
+import com.google.android.gms.common.api.ResolvableApiException;
+import com.google.android.gms.games.Player;
+import com.google.android.gms.games.PlayerBuffer;
 
 /** Kleine eigene Brücke zu Google Play Spiele (PGS v2): Anmeldung und Bestenlisten. */
 @CapacitorPlugin(name = "PlayGames")
@@ -148,6 +151,28 @@ public class PlayGamesPlugin extends Plugin {
         PlayGames.getPlayersClient(getActivity()).getCurrentPlayer()
             .addOnSuccessListener(pl -> { JSObject r = new JSObject(); r.put("playerId", pl.getPlayerId()); r.put("name", pl.getDisplayName()); call.resolve(r); })
             .addOnFailureListener(e -> call.reject(e.getMessage()));
+    }
+
+    /** Play-Spiele-Freunde laden. Fehlt die Zustimmung, wird der Google-Dialog geöffnet und "consent" gemeldet. */
+    @PluginMethod
+    public void loadFriends(PluginCall call) {
+        if (!ready) { call.reject("not initialized"); return; }
+        PlayGames.getPlayersClient(getActivity()).loadFriends(200, false)
+            .addOnSuccessListener(data -> {
+                JSArray arr = new JSArray();
+                PlayerBuffer buf = data.get();
+                if (buf != null) {
+                    for (Player pl : buf) { JSObject o = new JSObject(); o.put("playerId", pl.getPlayerId()); o.put("name", pl.getDisplayName()); arr.put(o); }
+                    buf.release();
+                }
+                JSObject r = new JSObject(); r.put("friends", arr); call.resolve(r);
+            })
+            .addOnFailureListener(e -> {
+                if (e instanceof ResolvableApiException) {
+                    try { ((ResolvableApiException) e).startResolutionForResult(getActivity(), 9005); } catch (Exception ignored) {}
+                    call.reject("consent");
+                } else call.reject(e.getMessage());
+            });
     }
 
     private static long numScores(LeaderboardVariant v) {

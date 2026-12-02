@@ -1,5 +1,10 @@
 # Changelog – FLUMM
 
+## v0.32.0 · Build 66
+- Neu: Freunde (👥 im Menü) über Firebase (anonyme Anmeldung + Firestore, Region Frankfurt): Freundescode, Freund hinzufügen, Flumm und Rekorde vergleichen, direkt zum Duell herausfordern mit automatischem Ergebnis, täglich eine Beere schenken, Vorschläge aus Google Play Spiele
+- Firebase wird erst genutzt, wenn die Freunde-Seite geöffnet wird; kein Chat, keine Namenssuche
+- Datenschutzerklärung ergänzt (Abschnitt 4), Firestore-Regeln in firestore.rules
+
 ## v0.31.1 · Build 65
 - Google Play Spiele: alle 66 Erfolge (Bronze/Silber/Gold) werden abgeglichen; schon erreichte werden bei der Anmeldung nachgetragen; Knopf „Google Play Erfolge“ im Erfolge-Menü
 - Beeren ausgeglichen: Level ca. 5 statt 11 Beeren, Endlos/Tageslauf halb so viele (Strecken unverändert); Hunger −3/Std. statt −2, eine Beere +20 statt +25 satt
